@@ -15,6 +15,16 @@
             --success-color: #4caf50;
         }
 
+        /* Dark mode theme */
+        :root.dark-mode {
+            --primary-color: #64b5f6;
+            --background-color: #121212;
+            --card-back: #1e88e5;
+            --card-front: #1e1e1e;
+            --text-color: #e0e0e0;
+            --success-color: #66bb6a;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -54,7 +64,7 @@
             justify-content: space-around;
             flex-wrap: wrap;
             gap: 1rem;
-            background: white;
+            background: var(--card-front);
             padding: 1rem;
             border-radius: 8px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.1);
@@ -173,12 +183,13 @@
         }
 
         .modal-content {
-            background: white;
+            background: var(--card-front);
             padding: 2rem;
             border-radius: 8px;
             text-align: center;
             max-width: 400px;
             width: 90%;
+            color: var(--text-color);
         }
 
         /* Best scores section */
@@ -190,9 +201,27 @@
         .scores-list {
             max-width: 600px;
             margin: 1rem auto;
-            background: white;
+            background: var(--card-front);
             padding: 1rem;
             border-radius: 8px;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--primary-color);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background-color: #1565c0;
         }
 
         /* Responsive design adjustments */
@@ -215,6 +244,7 @@
 <body>
     <div class="container">
         <!-- Game header with title and instructions -->
+        <button class="theme-toggle" id="themeToggle">🌙 Dark Mode</button>
         <header class="header">
             <h1>Memory Game</h1>
             <p>Match all the pairs to win! Use keyboard or mouse to play.</p>
@@ -286,7 +316,8 @@
             modal: document.querySelector('.modal'),
             finalStats: document.querySelector('.final-stats'),
             gridButtons: document.querySelectorAll('.grid-btn'),
-            scoresList: document.querySelector('.scores-list')
+            scoresList: document.querySelector('.scores-list'),
+            themeToggle: document.getElementById('themeToggle')
         };
 
         // Card symbols (emojis) for both grid sizes
@@ -498,7 +529,25 @@
             });
         });
 
+        // Initialize dark mode from localStorage
+        function initializeDarkMode() {
+            const isDarkMode = localStorage.getItem('darkMode') === 'true';
+            if (isDarkMode) {
+                document.documentElement.classList.add('dark-mode');
+                elements.themeToggle.innerHTML = '☀️ Light Mode';
+            }
+        }
+
+        // Toggle dark mode
+        elements.themeToggle.addEventListener('click', () => {
+            document.documentElement.classList.toggle('dark-mode');
+            const isDarkMode = document.documentElement.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDarkMode);
+            elements.themeToggle.innerHTML = isDarkMode ? '☀️ Light Mode' : '🌙 Dark Mode';
+        });
+
         // Initialize game
+        initializeDarkMode();
         updateScoresList();
         initializeGrid();
     </script>
